@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinPath • From Noob to Wealth Architect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: 134 76 255;
+        }
+        
+        .tail-container {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #0a1729 0%, #13223d 100%);
+        }
+
+        .nav-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:hover {
+            color: rgb(134 76 255);
+            transform: translateY(-2px);
+        }
+
+        .course-card {
+            transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .course-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+
+        .milestone {
+            transition: all 0.3s ease;
+        }
+        
+        .milestone:hover {
+            transform: scale(1.05);
+        }
+
+        .progress-bar {
+            transition: width 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal {
+            animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        @keyframes modalPop {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(40px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .coin {
+            animation: coinFloat 3s ease-in-out infinite;
+        }
+
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: rgb(134 76 255);
+            bottom: -6px;
+            left: 0;
+            border-radius: 9999px;
+        }
+
+        .lesson-item {
+            transition: all 0.2s ease;
+        }
+        
+        .lesson-item:hover {
+            background-color: #1f2937;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 20px rgb(134 76 255);
+        }
+    </style>
+</head>
+<body class="tail-container bg-zinc-950 text-zinc-200">
+    <!-- NAVBAR -->
+    <nav class="bg-zinc-950 border-b border-zinc-800 fixed w-full z-50">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-8 py-5 flex items-center justify-between">
+                <!-- logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-9 h-9 bg-violet-600 rounded-2xl flex items-center justify-center text-white font-bold text-3xl leading-none pt-1 logo-font">ƒ</div>
+                    <div>
+                        <span class="logo-font text-3xl font-semibold tracking-tighter text-white">FinPath</span>
+                    </div>
+                </div>
+
+                <!-- desktop menu -->
+                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a onclick="navigateTo('paths')" href="#" class="nav-link text-white flex items-center gap-x-1">
+                        <i class="fa-solid fa-road text-xs"></i>
+                        <span>Learning Paths</span>
+                    </a>
+                    <a onclick="navigateTo('courses')" href="#" class="nav-link text-zinc-400 hover:text-white">Courses</a>
+                    <a onclick="navigateTo('tools')" href="#" class="nav-link text-zinc-400 hover:text-white">Tools</a>
+                    <a onclick="navigateTo('economy')" href="#" class="nav-link text-zinc-400 hover:text-white">Global Economy</a>
+                    <a onclick="navigateTo('community')" href="#" class="nav-link text-zinc-400 hover:text-white">Community</a>
+                </div>
+
+                <div class="flex items-center gap-x-4">
+                    <div onclick="showLevelModal()" 
+                         class="hidden sm:flex items-center gap-x-2 bg-zinc-900 hover:bg-zinc-800 transition-colors px-5 py-2 rounded-3xl text-xs font-medium cursor-pointer border border-zinc-700">
+                        <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                        <span id="user-level" class="text-emerald-300">Level 1 • Noob</span>
+                    </div>
+                    
+                    <button onclick="toggleLoginModal()" 
+                            class="px-6 py-2.5 text-sm font-semibold rounded-3xl bg-white text-zinc-900 hover:bg-amber-200 transition-colors flex items-center gap-x-2">
+                        <i class="fa-solid fa-user text-xs"></i>
+                        <span>Sign in</span>
+                    </button>
+                    
+                    <!-- mobile menu button -->
+                    <button onclick="toggleMobileMenu()" 
+                            class="md:hidden w-10 h-10 flex items-center justify-center text-2xl text-white">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- MOBILE MENU -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 border-t border-zinc-800 py-4">
+            <div class="px-6 flex flex-col gap-y-4 text-sm">
+                <a onclick="navigateTo('paths');toggleMobileMenu()" href="#" class="py-3 px-4 hover:bg-zinc-800 rounded-2xl">Learning Paths</a>
+                <a onclick="navigateTo('courses');toggleMobileMenu()" href="#" class="py-3 px-4 hover:bg-zinc-800 rounded-2xl">Courses</a>
+                <a onclick="navigateTo('tools');toggleMobileMenu()" href="#" class="py-3 px-4 hover:bg-zinc-800 rounded-2xl">Financial Tools</a>
+                <a onclick="navigateTo('economy');toggleMobileMenu()" href="#" class="py-3 px-4 hover:bg-zinc-800 rounded-2xl">World Economies</a>
+                <a onclick="navigateTo('community');toggleMobileMenu()" href="#" class="py-3 px-4 hover:bg-zinc-800 rounded-2xl">Community Hub</a>
+                
+                <div class="h-px bg-zinc-700 my-2"></div>
+                
+                <button onclick="toggleMobileMenu();showLevelModal()" 
+                        class="w-full text-left px-4 py-4 bg-zinc-800 hover:bg-zinc-700 rounded-3xl text-sm flex items-center justify-between">
+                    <span class="flex items-center gap-x-3">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Check my level</span>
+                    </span>
+                    <span class="text-xs bg-violet-500 text-white px-3 py-1 rounded-2xl">NEW</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-bg pt-20">
+        <div class="max-w-screen-2xl mx-auto px-8 pt-16 pb-20 grid md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-7">
+                <div class="inline-flex items-center gap-x-2 bg-white/10 backdrop-blur-md text-white text-xs tracking-[0.5px] font-medium px-5 h-7 rounded-3xl mb-6 border border-white/20">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                    </span>
+                    NEW: Nation Economies Course
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-semibold tracking-tighter leading-none text-white logo-font glow-text">
+                    FROM FINANCIAL<br>NOOB TO PAID<br>EXPERT
+                </h1>
+                
+                <p class="mt-6 max-w-md text-xl text-zinc-400">
+                    Master personal finance, investing, business strategy and global economies. 
+                    Structured paths that turn beginners into high-value professionals.
+                </p>
+                
+                <div class="mt-10 flex items-center gap-x-4">
+                    <button onclick="scrollToSection('paths-section')" 
+                            class="flex-1 md:flex-none px-8 py-6 bg-violet-600 hover:bg-violet-500 transition-all rounded-3xl text-lg font-semibold flex items-center justify-center gap-x-3 shadow-inner">
+                        <span>START FREE PATH</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    
+                    <button onclick="watchIntroVideo()" 
+                            class="flex-1 md:flex-none border border-white/30 hover:border-white/60 transition-all px-8 py-6 rounded-3xl text-lg font-medium flex items-center justify-center gap-x-3">
+                        <i class="fa-solid fa-play text-base"></i>
+                        <span>Watch 2min intro</span>
+                    </button>
+                </div>
+                
+                <div class="mt-12 flex items-center gap-x-8 text-xs">
+                    <div class="flex -space-x-4">
+                        <div class="w-7 h-7 bg-zinc-300 border-2 border-zinc-900 rounded-2xl overflow-hidden">
+                            <img src="https://picsum.photos/id/64/64/64" alt="" class="w-full h-full object-cover">
+                        </div>
+                        <div class="w-7 h-7 bg-zinc-300 border-2 border-zinc-900 rounded-2xl overflow-hidden">
+                            <img src="https://picsum.photos/id/201/64/64" alt="" class="w-full h-full object-cover">
+                        </div>
+                        <div class="w-7 h-7 bg-zinc-300 border-2 border-zinc-900 rounded-2xl overflow-hidden">
+                            <img src="https://picsum.photos/id/29/64/64" alt="" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="text-zinc-400 text-sm">
+                        Joined by <span class="text-white font-medium">18,459</span> this month
+                    </div>
+                </div>
+                
+                <!-- trust logos -->
+                <div class="mt-16 opacity-40 flex items-center gap-x-8 text-xs">
+                    <div class="flex items-center gap-x-1.5">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span class="font-medium">Bloomberg</span>
+                    </div>
+                    <div class="flex items-center gap-x-1.5">
+                        <i class="fa-solid fa-landmark"></i>
+                        <span class="font-medium">WSJ</span>
+                    </div>
+                    <div class="flex items-center gap-x-1.5">
+                        <i class="fa-solid fa-building-columns"></i>
+                        <span class="font-medium">IMF</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- hero visual -->
+            <div class="md:col-span-5 relative">
+                <div class="bg-zinc-900/70 border border-violet-300/30 backdrop-blur-xl rounded-3xl p-2 shadow-2xl">
+                    <div class="bg-[#111827] rounded-3xl p-8 relative overflow-hidden">
+                        <!-- floating coins -->
+                        <div class="absolute -top-6 -right-6 text-6xl coin" style="animation-delay: 0s;">💰</div>
+                        <div class="absolute top-12 -left-8 text-5xl coin" style="animation-delay: 1.2s;">📈</div>
+                        <div class="absolute bottom-10 right-12 text-7xl coin" style="animation-delay: 2.1s;">🏦</div>
+                        
+                        <div class="flex justify-center">
+                            <div class="w-64 h-64 rounded-full border-8 border-violet-400/30 flex items-center justify-center relative">
+                                <div class="w-52 h-52 rounded-full bg-gradient-to-br from-violet-500 to-emerald-400 flex items-center justify-center shadow-[0_0_60px_-10px] shadow-violet-400">
+                                    <div class="text-center">
+                                        <div class="text-xs uppercase tracking-widest font-medium text-white/70">YOUR PATH</div>
+                                        <div id="hero-progress" 
+                                             class="text-7xl font-semibold text-white mt-1 leading-none logo-font">42%</div>
+                                        <div class="text-emerald-200 text-sm mt-1">to expert</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- inner ring -->
+                                <svg class="absolute w-64 h-64 -rotate-12" viewBox="0 0 200 200">
+                                    <circle class="text-violet-300/20" stroke-width="12" fill="none" cx="100" cy="100" r="82"/>
+                                    <circle class="text-violet-400" stroke-width="12" stroke-dasharray="515" stroke-dashoffset="210" 
+                                            stroke-linecap="round" fill="none" cx="100" cy="100" r="82"/>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 grid grid-cols-3 gap-3 text-center text-[10px]">
+                            <div class="bg-zinc-800 rounded-2xl py-4">
+                                <div class="text-emerald-400 text-xl font-semibold">12</div>
+                                <div class="text-zinc-400">Modules</div>
+                            </div>
+                            <div class="bg-zinc-800 rounded-2xl py-4">
+                                <div class="text-amber-400 text-xl font-semibold">8</div>
+                                <div class="text-zinc-400">Skills</div>
+                            </div>
+                            <div class="bg-zinc-800 rounded-2xl py-4">
+                                <div class="text-sky-400 text-xl font-semibold">4</div>
+                                <div class="text-zinc-400">Paths</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- badge -->
+                <div class="absolute -bottom-3 -left-3 bg-zinc-900 border border-amber-300 text-amber-300 text-xs font-medium px-6 py-3 rounded-3xl flex items-center gap-x-3 shadow-xl">
+                    <i class="fa-solid fa-crown"></i>
+                    <div>
+                        <div class="leading-none">Expert track</div>
+                        <div class="text-[10px] text-amber-200">unlocked at level 5</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- stats bar -->
+        <div class="bg-zinc-900 py-5 border-t border-b border-zinc-800">
+            <div class="max-w-screen-2xl mx-auto px-8 grid grid-cols-3 md:grid-cols-6 gap-y-6">
+                <div class="flex flex-col items-center md:items-start border-r border-zinc-800">
+                    <div class="text-xs text-zinc-400">STUDENTS</div>
+                    <div class="text-3xl font-semibold text-white">184k</div>
+                </div>
+                <div class="flex flex-col items-center md:items-start border-r border-zinc-800">
+                    <div class="text-xs text-zinc-400">GRADUATES</div>
+                    <div class="text-3xl font-semibold text-white">9.4k</div>
+                </div>
+                <div class="flex flex-col items-center md:items-start border-r border-zinc-800">
+                    <div class="text-xs text-zinc-400">AVG RAISE</div>
+                    <div class="text-3xl font-semibold text-emerald-400">$18k</div>
+                </div>
+                <div class="flex flex-col items-center md:items-start border-r border-zinc-800">
+                    <div class="text-xs text-zinc-400">COURSES</div>
+                    <div class="text-3xl font-semibold text-white">42</div>
+                </div>
+                <div class="flex flex-col items-center md:items-start border-r border-zinc-800">
+                    <div class="text-xs text-zinc-400">COUNTRIES</div>
+                    <div class="text-3xl font-semibold text-white">87</div>
+                </div>
+                <div class="flex flex-col items-center md:items-start">
+                    <div class="text-xs text-zinc-400">CERTIFIED</div>
+                    <div class="text-3xl font-semibold text-violet-400">1.2k</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ASSESSMENT BANNER -->
+    <div onclick="showLevelModal()" 
+         class="max-w-screen-2xl mx-auto px-8 py-5 bg-gradient-to-r from-violet-600/10 to-transparent flex items-center justify-between cursor-pointer hover:from-violet-600/20 transition-all group">
+        <div class="flex items-center gap-x-6">
+            <div class="px-5 py-2 bg-white text-zinc-950 text-xs font-semibold rounded-3xl flex items-center gap-2 group-active:scale-95 transition-transform">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>QUICK ASSESSMENT</span>
+            </div>
+            <div class="text-sm md:text-base">
+                Not sure where you stand? <span class="text-violet-300 font-medium">Take our 60-second finance IQ test</span>
+            </div>
+        </div>
+        <div class="hidden sm:block text-xs uppercase bg-white/10 text-white px-7 py-3.5 rounded-3xl tracking-widest font-medium group-hover:bg-white group-hover:text-violet-700 transition-all">
+            START TEST →
+        </div>
+    </div>
+
+    <!-- PATHS SECTION -->
+    <div id="paths-section" class="max-w-screen-2xl mx-auto px-8 py-20 bg-zinc-950">
+        <div class="flex flex-col md:flex-row justify-between items-baseline gap-3 mb-12">
+            <div>
+                <span class="px-4 py-2 text-xs rounded-3xl bg-teal-900 text-teal-300">4 PATHS</span>
+                <h2 class="section-header text-5xl font-semibold tracking-tight text-white mt-3">Choose your journey</h2>
+            </div>
+            <a onclick="navigateTo('courses')" href="#" 
+               class="flex items-center gap-x-2 text-sm text-zinc-400 hover:text-white">
+                BROWSE ALL COURSES 
+                <span class="text-lg leading-none">→</span>
+            </a>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- path 1 -->
+            <div onclick="selectPath(0)" class="course-card bg-zinc-900 rounded-3xl overflow-hidden border border-transparent hover:border-emerald-400 cursor-pointer">
+                <div class="h-2 bg-gradient-to-r from-emerald-400 to-cyan-400"></div>
+                <div class="p-7">
+                    <div class="flex justify-between items-start">
+                        <div class="text-4xl">👤</div>
+                        <div class="text-right">
+                            <div class="text-[10px] font-mono bg-emerald-900 text-emerald-400 px-3 py-1 rounded-3xl">LEVEL 1-5</div>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <div class="font-semibold text-2xl">Personal Finance</div>
+                        <div class="text-zinc-400 text-sm mt-2 line-clamp-3">
+                            Budgeting, saving, debt elimination and retirement planning. 
+                            Start here if you're living paycheck to paycheck.
+                        </div>
+                    </div>
+                    <div class="mt-10 flex justify-between items-center text-xs">
+                        <div class="flex items-center gap-x-3">
+                            <div class="flex">
+                                <div class="w-5 h-5 bg-zinc-700 rounded-2xl flex items-center justify-center text-[10px]">1</div>
+                            </div>
+                            <div>14 lessons</div>
+                        </div>
+                        <div class="text-emerald-400 font-medium">BEGINNER</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- path 2 -->
+            <div onclick="selectPath(1)" class="course-card bg-zinc-900 rounded-3xl overflow-hidden border border-transparent hover:border-amber-400 cursor-pointer">
+                <div class="h-2 bg-gradient-to-r from-amber-400 to-orange-400"></div>
+                <div class="p-7">
+                    <div class="flex justify-between items-start">
+                        <div class="text-4xl">📊</div>
+                        <div class="text-right">
+                            <div class="text-[10px] font-mono bg-amber-900 text-amber-400 px-3 py-1 rounded-3xl">LEVEL 3-8</div>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <div class="font-semibold text-2xl">Investing Mastery</div>
+                        <div class="text-zinc-400 text-sm mt-2 line-clamp-3">
+                            Stocks, ETFs, crypto, options and portfolio construction. 
+                            Learn how the markets actually work.
+                        </div>
+                    </div>
+                    <div class="mt-10 flex justify-between items-center text-xs">
+                        <div class="flex items-center gap-x-3">
+                            <div class="flex">
+                                <div class="w-5 h-5 bg-zinc-700 rounded-2xl flex items-center justify-center text-[10px]">2</div>
+                            </div>
+                            <div>22 lessons</div>
+                        </div>
+                        <div class="text-amber-400 font-medium">INTERMEDIATE</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- path 3 -->
+            <div onclick="selectPath(2)" class="course-card bg-zinc-900 rounded-3xl overflow-hidden border border-transparent hover:border-rose-400 cursor-pointer">
+                <div class="h-2 bg-gradient-to-r from-rose-400 to-pink-400"></div>
+                <div class="p-7">
+                    <div class="flex justify-between items-start">
+                        <div class="text-4xl">💼</div>
+                        <div class="text-right">
+                            <div class="text-[10px] font-mono bg-rose-900 text-rose-400 px-3 py-1 rounded-3xl">LEVEL 4-9</div>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <div class="font-semibold text-2xl">Business &amp; Startups</div>
+                        <div class="text-zinc-400 text-sm mt-2 line-clamp-3">
+                            How to launch, scale and monetize a business. 
+                            Financial modeling, pricing, and fundraising.
+                        </div>
+                    </div>
+                    <div class="mt-10 flex justify-between items-center text-xs">
+                        <div class="flex items-center gap-x-3">
+                            <div class="flex">
+                                <div class="w-5 h-5 bg-zinc-700 rounded-2xl flex items-center justify-center text-[10px]">3</div>
+                            </div>
+                            <div>18 lessons</div>
+                        </div>
+                        <div class="text-rose-400 font-medium">ADVANCED</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- path 4 -->
+            <div onclick="selectPath(3)" class="course-card bg-zinc-900 rounded-3xl overflow-hidden border border-transparent hover:border-sky-400 cursor-pointer">
+                <div class="h-2 bg-gradient-to-r from-sky-400 to-blue-400"></div>
+                <div class="p-7">
+                    <div class="flex justify-between items-start">
+                        <div class="text-4xl">🌍</div>
+                        <div class="text-right">
+                            <div class="text-[10px] font-mono bg-sky-900 text-sky-400 px-3 py-1 rounded-3xl">LEVEL 2-7</div>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <div class="font-semibold text-2xl">Macro Economics</div>
+                        <div class="text-zinc-400 text-sm mt-2 line-clamp-3">
+                            Understand inflation, interest rates, GDP, central banks 
+                            and how nations rise and fall economically.
+                        </div>
+                    </div>
+                    <div class="mt-10 flex justify-between items-center text-xs">
+                        <div class="flex items-center gap-x-3">
+                            <div class="flex">
+                                <div class="w-5 h-5 bg-zinc-700 rounded-2xl flex items-center justify-center text-[10px]">4</div>
+                            </div>
+                            <div>15 lessons</div>
+                        </div>
+                        <div class="text-sky-400 font-medium">INTERMEDIATE</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ROADMAP -->
+    <div class="bg-zinc-900 py-16">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="flex items-center justify-center gap-x-2 text-violet-400 text-sm font-medium mb-8">
+                <div class="h-px w-8 bg-violet-400"></div>
+                YOUR JOURNEY
+                <div class="h-px w-8 bg-violet-400"></div>
+            </div>
+            
+            <div class="max-w-5xl mx-auto">
+                <div class="grid grid-cols-5 gap-3 relative">
+                    <!-- connecting line -->
+                    <div class="absolute top-1/2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-violet-300/30 to-transparent z-0"></div>
+                    
+                    <!-- milestone -->
+                    <div onclick="completeMilestone(this)" class="milestone col-span-1 bg-zinc-800 hover:bg-zinc-700 p-5 rounded-3xl cursor-pointer z-10 border border-transparent hover:border-violet-300">
+                        <div class="flex justify-center">
+                            <div class="w-9 h-9 bg-zinc-900 text-violet-400 rounded-2xl flex items-center justify-center text-xl">1</div>
+                        </div>
+                        <div class="text-center mt-6">
+                            <div class="font-medium text-sm">NOOB</div>
+                            <div class="text-[10px] text-zinc-400">Understand money basics</div>
+                            <div class="h-1.5 w-4 bg-violet-400 mx-auto mt-8 rounded"></div>
+                        </div>
+                    </div>
+                    
+                    <div onclick="completeMilestone(this)" class="milestone col-span-1 bg-zinc-800 hover:bg-zinc-700 p-5 rounded-3xl cursor-pointer z-10 border border-transparent hover:border-violet-300">
+                        <div class="flex justify-center">
+                            <div class="w-9 h-9 bg-zinc-900 text-violet-400 rounded-2xl flex items-center justify-center text-xl">2</div>
+                        </div>
+                        <div class="text-center mt-6">
+                            <div class="font-medium text-sm">BUILDER</div>
+                            <div class="text-[10px] text-zinc-400">Budget &amp; save</div>
+                            <div class="h-1.5 w-4 bg-violet-400 mx-auto mt-8 rounded"></div>
+                        </div>
+                    </div>
+                    
+                    <div onclick="completeMilestone(this)" class="milestone col-span-1 bg-emerald-900/30 border-emerald-300 p-5 rounded-3xl cursor-pointer z-10 border">
+                        <div class="flex justify-center">
+                            <div class="w-9 h-9 bg-emerald-400 text-zinc-950 rounded-2xl flex items-center justify-center text-xl shadow-inner">3</div>
+                        </div>
+                        <div class="text-center mt-6">
+                            <div class="font-medium text-emerald-400 text-sm">INVESTOR</div>
+                            <div class="text-[10px] text-emerald-200">Stocks &amp; assets</div>
+                            <div class="h-1.5 w-4 bg-emerald-400 mx-auto mt-8 rounded"></div>
+                        </div>
+                    </div>
+                    
+                    <div onclick="completeMilestone(this)" class="milestone col-span-1 bg-zinc-800 hover:bg-zinc-700 p-5 rounded-3xl cursor-pointer z-10 border border-transparent hover:border-violet-300">
+                        <div class="flex justify-center">
+                            <div class="w-9 h-9 bg-zinc-900 text-violet-400 rounded-2xl flex items-center justify-center text-xl">4</div>
+                        </div>
+                        <div class="text-center mt-6">
+                            <div class="font-medium text-sm">STRATEGIST</div>
+                            <div class="text-[10px] text-zinc-400">Business models</div>
+                            <div class="h-1.5 w-4 bg-violet-400 mx-auto mt-8 rounded"></div>
+                        </div>
+                    </div>
+                    
+                    <div onclick="completeMilestone(this)" class="milestone col-span-1 bg-zinc-800 hover:bg-zinc-700 p-5 rounded-3xl cursor-pointer z-10 border border-transparent hover:border-violet-300">
+                        <div class="flex justify-center">
+                            <div class="w-9 h-9 bg-zinc-900 text-violet-400 rounded-2xl flex items-center justify-center text-xl">5</div>
+                        </div>
+                        <div class="text-center mt-6">
+                            <div class="font-medium text-sm">EXPERT</div>
+                            <div class="text-[10px] text-zinc-400">Advise others</div>
+                            <div class="h-1.5 w-4 bg-violet-400 mx-auto mt-8 rounded"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEATURED COURSES -->
+    <div id="courses" class="max-w-screen-2xl mx-auto px-8 py-20">
+        <div class="flex justify-between items-end mb-8">
+            <h2 class="text-4xl font-semibold tracking-tighter">Featured modules</h2>
+            <button onclick="viewAllCourses()" 
+                    class="text-xs flex items-center gap-x-2 text-zinc-400 hover:text-zinc-100">
+                <span>ALL 42 MODULES</span> 
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </button>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="featured-courses">
+            <!-- populated by JS -->
+        </div>
+    </div>
+
+    <!-- INTERACTIVE TOOL -->
+    <div id="tools" class="bg-zinc-900 py-20">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <!-- left -->
+                <div class="md:col-span-7">
+                    <div class="max-w-xs">
+                        <div class="uppercase text-teal-400 text-xs font-semibold tracking-widest mb-3">FREE TOOL</div>
+                        <h2 class="text-5xl font-semibold tracking-tighter leading-none">Compound interest calculator</h2>
+                        <p class="mt-5 text-zinc-400">
+                            See how small consistent investments grow over decades. 
+                            The 8th wonder of the world.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-16 bg-zinc-950 border border-zinc-700 rounded-3xl p-8">
+                        <div class="grid grid-cols-2 gap-8">
+                            <div>
+                                <label class="text-xs block mb-3 text-zinc-400">Monthly contribution</label>
+                                <div class="flex items-center gap-x-3">
+                                    <span class="text-4xl font-light text-white">$</span>
+                                    <input id="monthly-contrib" type="text" 
+                                           onkeyup="calculateCompound()" value="250"
+                                           class="bg-transparent text-6xl font-light w-36 focus:outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="text-xs block mb-3 text-zinc-400">Years</label>
+                                <input id="years" type="range" min="5" max="40" value="25" step="1"
+                                       oninput="calculateCompound()" class="w-full accent-violet-400">
+                                <div class="flex justify-between text-xs text-zinc-400 mt-1">
+                                    <div>5</div>
+                                    <div id="years-val" class="font-medium text-white">25</div>
+                                    <div>40</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-12">
+                            <div class="flex justify-between items-baseline">
+                                <div class="text-xs text-zinc-400">PROJECTED VALUE</div>
+                                <div id="projected-value" class="text-5xl font-light text-emerald-300">$148,200</div>
+                            </div>
+                            <div class="h-2 bg-zinc-800 rounded-3xl mt-4 overflow-hidden">
+                                <div id="value-bar" class="h-2 w-[65%] bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-3xl"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-[10px] text-zinc-500 mt-6 flex gap-x-5">
+                            <div>Assumes 7% annual return</div>
+                            <div class="flex-1"></div>
+                            <div onclick="resetCalculator()" class="cursor-pointer">RESET</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- right visual -->
+                <div class="md:col-span-5">
+                    <div class="border border-dashed border-zinc-700 rounded-3xl p-8 bg-zinc-950">
+                        <div class="text-xs font-medium bg-zinc-900 inline-block px-5 py-2 rounded-3xl mb-6">EXAMPLE SCENARIO</div>
+                        
+                        <div class="space-y-8">
+                            <div class="flex justify-between">
+                                <div>
+                                    <div class="text-xs text-zinc-400">Age 25</div>
+                                    <div class="text-xl font-medium">$250 / month</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-xs text-emerald-400">BY AGE 55</div>
+                                    <div class="text-4xl font-light text-white">$285,400</div>
+                                </div>
+                            </div>
+                            
+                            <div class="h-px bg-zinc-700"></div>
+                            
+                            <div class="flex items-center gap-x-4">
+                                <div class="flex-1 h-5 bg-gradient-to-r from-transparent via-violet-400/30 to-transparent"></div>
+                                <div class="text-xs font-semibold text-zinc-400">TIME + CONSISTENCY</div>
+                                <div class="flex-1 h-5 bg-gradient-to-r from-transparent via-violet-400/30 to-transparent"></div>
+                            </div>
+                            
+                            <div class="text-center text-xs text-zinc-500">
+                                360 monthly investments of $250 at 7% average return = <span class="text-white">$285,400</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="calculateCompound()" 
+                                class="px-10 py-4 text-sm bg-white text-zinc-900 rounded-3xl font-semibold inline-flex items-center gap-x-2">
+                            <i class="fa-solid fa-calculator"></i>
+                            <span>RUN CALCULATION</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TESTIMONIALS / SUCCESS STORIES -->
+    <div class="max-w-screen-2xl mx-auto px-8 py-20">
+        <h2 class="text-center text-4xl font-medium mb-12 tracking-tight">Real people, real transformations</h2>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-zinc-900 p-8 rounded-3xl">
+                <div class="flex gap-x-1 text-yellow-400 mb-6">
+                    ★★★★☆
+                </div>
+                <p class="text-zinc-300">
+                    "I went from barely understanding my bank statement to managing a 6-figure investment portfolio. 
+                    The macro section helped me understand why the 2022 crash happened."
+                </p>
+                <div class="flex items-center gap-x-3 mt-12">
+                    <div class="w-9 h-9 bg-orange-200 rounded-2xl"></div>
+                    <div>
+                        <div class="text-sm">Rachel M.</div>
+                        <div class="text-xs text-zinc-400">Product manager • Denver</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-zinc-900 p-8 rounded-3xl">
+                <div class="flex gap-x-1 text-yellow-400 mb-6">
+                    ★★★★★
+                </div>
+                <p class="text-zinc-300">
+                    "After finishing the business path I launched my own SaaS. The valuation models taught here helped me raise $420k from angels."
+                </p>
+                <div class="flex items-center gap-x-3 mt-12">
+                    <div class="w-9 h-9 bg-blue-200 rounded-2xl"></div>
+                    <div>
+                        <div class="text-sm">Alex Rivera</div>
+                        <div class="text-xs text-zinc-400">Founder @ PulseFlow</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-zinc-900 p-8 rounded-3xl">
+                <div class="flex gap-x-1 text-yellow-400 mb-6">
+                    ★★★★☆
+                </div>
+                <p class="text-zinc-300">
+                    "The nation economies track made me realize why my home country was in crisis. Now I consult for NGOs on fiscal policy."
+                </p>
+                <div class="flex items-center gap-x-3 mt-12">
+                    <div class="w-9 h-9 bg-purple-200 rounded-2xl"></div>
+                    <div>
+                        <div class="text-sm">Priya Sharma</div>
+                        <div class="text-xs text-zinc-400">Policy analyst • Mumbai</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GLOBAL ECONOMY TEASER -->
+    <div id="economy" class="max-w-screen-2xl mx-auto px-8 py-16 bg-gradient-to-br from-blue-950 to-zinc-900 rounded-[4rem] mx-4">
+        <div class="grid md:grid-cols-12 gap-16 items-center">
+            <div class="md:col-span-4">
+                <div class="sticky top-28">
+                    <span class="bg-blue-900 text-blue-200 text-xs px-6 py-2 rounded-3xl">LIVE</span>
+                    <h2 class="text-5xl font-medium text-white mt-6 leading-none">Understand the global economy like a central banker</h2>
+                    <div class="mt-8 text-blue-200">
+                        Current hot topics:
+                    </div>
+                    <ul class="mt-4 space-y-4 text-sm">
+                        <li class="flex items-start gap-x-3">
+                            <span class="text-xs bg-white/10 w-5 h-5 rounded-2xl flex items-center justify-center flex-shrink-0 mt-px">🇺🇸</span>
+                            <span>Fed rate cuts and recession signals</span>
+                        </li>
+                        <li class="flex items-start gap-x-3">
+                            <span class="text-xs bg-white/10 w-5 h-5 rounded-2xl flex items-center justify-center flex-shrink-0 mt-px">🇨🇳</span>
+                            <span>China's property market crisis explained</span>
+                        </li>
+                    </ul>
+                    <button onclick="enrollInEconomyCourse()" 
+                            class="mt-16 text-sm border border-blue-400 text-blue-200 hover:bg-blue-900 transition-colors px-8 py-6 rounded-3xl">
+                        START ECONOMY PATH
+                    </button>
+                </div>
+            </div>
+            
+            <div class="md:col-span-8 bg-zinc-950 rounded-3xl p-6">
+                <div class="bg-[#0a0f1c] rounded-3xl p-6 text-xs font-medium">
+                    <div class="flex justify-between mb-6 text-zinc-400">
+                        <div class="flex items-center gap-x-6">
+                            <div class="bg-emerald-400 text-zinc-950 px-4 py-2 rounded-3xl">USA</div>
+                            <div>CHINA</div>
+                            <div>EU</div>
+                        </div>
+                        <div class="text-emerald-400">Q3 2024</div>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-6">
+                        <div class="space-y-8">
+                            <div>
+                                <div class="flex items-center justify-between text-xs">
+                                    <div>INFLATION</div>
+                                    <div class="font-mono text-emerald-300">2.4%</div>
+                                </div>
+                                <div class="mt-3 h-px bg-white/10"></div>
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between text-xs">
+                                    <div>GDP GROWTH</div>
+                                    <div class="font-mono text-sky-300">1.8%</div>
+                                </div>
+                                <div class="mt-3 h-px bg-white/10"></div>
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between text-xs">
+                                    <div>UNEMPLOYMENT</div>
+                                    <div class="font-mono text-amber-300">4.1%</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-span-2 bg-zinc-900/60 rounded-3xl p-6">
+                            <div class="text-xs mb-4 text-zinc-400">TRENDING KEYWORD</div>
+                            <div class="flex items-center gap-2">
+                                <div class="bg-orange-400 h-7 w-7 rounded-2xl flex items-center justify-center text-xs text-black">📉</div>
+                                <div class="flex-1">
+                                    <div class="text-white font-medium">Yield curve inversion</div>
+                                    <div class="text-xs text-zinc-400">Last inverted in July 2023</div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-12 text-[160px] font-light text-white/5 leading-none logo-font">GDP</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMMUNITY -->
+    <div id="community" class="max-w-screen-2xl mx-auto px-8 py-20">
+        <div class="rounded-3xl bg-zinc-900 p-1">
+            <div class="rounded-[22px] bg-zinc-950 px-10 py-16 flex flex-col md:flex-row items-center gap-12">
+                <div class="flex-1">
+                    <div class="uppercase text-xs tracking-widest text-violet-300">Community</div>
+                    <div class="text-5xl font-medium text-white mt-2">Learn together.<br>Grow together.</div>
+                    <div class="mt-6 max-w-xs text-zinc-400">
+                        Join live office hours, discussion forums, and accountability groups with thousands of learners on the same journey.
+                    </div>
+                    <button onclick="joinCommunity()" 
+                            class="mt-10 px-8 py-5 rounded-3xl bg-white text-zinc-900 text-sm font-semibold">JOIN THE DISCORD</button>
+                </div>
+                
+                <div class="flex-1 grid grid-cols-2 gap-4">
+                    <div class="bg-zinc-900 rounded-3xl p-6">
+                        <i class="fa-solid fa-users text-4xl text-violet-300"></i>
+                        <div class="mt-auto pt-12">
+                            <div class="text-xs">1,284 online right now</div>
+                            <div class="text-sm text-violet-200">discussing Fed decision</div>
+                        </div>
+                    </div>
+                    <div onclick="fakePostClick()" class="bg-zinc-900 rounded-3xl p-6 flex flex-col">
+                        <div class="text-xs bg-teal-900 text-teal-300 px-3 py-1 inline-block rounded-3xl w-fit">LIVE</div>
+                        <div class="mt-auto">
+                            <div class="text-sm">"What are your thoughts on AI stocks right now?"</div>
+                            <div class="text-[10px] text-zinc-400 mt-8">- @sarahcodes • 2m ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER CTA -->
+    <div class="bg-black py-16">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="bg-zinc-900 rounded-3xl py-16 px-12 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="max-w-sm">
+                    <div class="logo-font text-4xl text-white">Ready to become the expert?</div>
+                    <div class="text-zinc-400 mt-4">Start your first lesson today. No credit card required.</div>
+                </div>
+                
+                <div onclick="startFreeTrial()" 
+                     class="cursor-pointer bg-white text-zinc-950 text-xl font-medium px-14 py-8 rounded-3xl inline-flex items-center gap-x-4">
+                    BEGIN JOURNEY
+                    <span class="block w-3 h-3 bg-emerald-400 rounded-full animate-ping"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-950 pt-16">
+        <div class="max-w-screen-2xl mx-auto px-8 grid grid-cols-2 md:grid-cols-5 gap-y-12">
+            <div>
+                <div class="flex items-center gap-x-3 text-white">
+                    <div class="w-7 h-7 bg-violet-600 text-white rounded-2xl flex items-center justify-center text-3xl leading-none logo-font">ƒ</div>
+                    <span class="logo-font text-3xl font-semibold tracking-tighter">FinPath</span>
+                </div>
+                <div class="text-xs text-zinc-500 mt-12">© 2025 FinPath Inc.<br>All rights reserved.</div>
+            </div>
+            
+            <div class="text-sm">
+                <div class="font-medium text-zinc-300 mb-6">Platform</div>
+                <div class="space-y-4 text-zinc-400">
+                    <div class="cursor-pointer hover:text-white transition-colors">Learning paths</div>
+                    <div class="cursor-pointer hover:text-white transition-colors">My dashboard</div>
+                    <div class="cursor-pointer hover:text-white transition-colors">Certificates</div>
+                </div>
+            </div>
+            
+            <div class="text-sm">
+                <div class="font-medium text-zinc-300 mb-6">Topics</div>
+                <div class="space-y-4 text-zinc-400">
+                    <div onclick="navigateTo('courses')" class="cursor-pointer hover:text-white transition-colors">Personal finance</div>
+                    <div onclick="navigateTo('courses')" class="cursor-pointer hover:text-white transition-colors">Stock investing</div>
+                    <div onclick="navigateTo('economy')" class="cursor-pointer hover:text-white transition-colors">Macroeconomics</div>
+                    <div onclick="navigateTo('courses')" class="cursor-pointer hover:text-white transition-colors">Business finance</div>
+                </div>
+            </div>
+            
+            <div class="text-sm">
+                <div class="font-medium text-zinc-300 mb-6">Company</div>
+                <div class="space-y-4 text-zinc-400">
+                    <div class="cursor-pointer hover:text-white transition-colors">About us</div>
+                    <div class="cursor-pointer hover:text-white transition-colors">Blog</div>
+                    <div class="cursor-pointer hover:text-white transition-colors">Careers</div>
+                    <div class="cursor-pointer hover:text-white transition-colors">Contact</div>
+                </div>
+            </div>
+            
+            <div>
+                <div class="bg-zinc-900 rounded-3xl px-6 py-6 text-xs">
+                    <div class="flex justify-between text-zinc-400">
+                        <div>Stay updated</div>
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <input type="text" id="email-input" placeholder="you@email.com" 
+                           class="block mt-6 bg-transparent border-b border-zinc-700 focus:outline-none text-sm py-3 w-full placeholder:text-zinc-500">
+                    <button onclick="subscribeNewsletter()" 
+                            class="mt-8 text-xs w-full py-4 bg-white text-zinc-900 rounded-3xl">SUBSCRIBE TO WEEKLY BRIEF</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-[10px] text-center text-zinc-600 mt-20 pb-8">
+            Built as a demonstration • Not a real education platform
+        </div>
+    </footer>
+
+    <!-- COURSE MODAL -->
+    <div onclick="if(event.target.id === 'course-modal') hideCourseModal()" id="course-modal" 
+         class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[9999]">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="modal bg-zinc-900 max-w-lg w-full mx-4 rounded-3xl overflow-hidden">
+            
+            <!-- modal header -->
+            <div id="modal-header" class="px-8 pt-8 pb-6 border-b border-zinc-700">
+                <div class="flex justify-between">
+                    <div id="modal-icon" class="text-5xl">📘</div>
+                    <div onclick="hideCourseModal()" class="w-8 h-8 flex items-center justify-center text-2xl cursor-pointer">×</div>
+                </div>
+                <div id="modal-title" class="text-3xl font-medium mt-6">Course title here</div>
+                <div id="modal-subtitle" class="text-xs text-emerald-300 mt-1">12 lessons • 4 hours</div>
+            </div>
+            
+            <div class="p-8 max-h-[340px] overflow-auto" id="modal-content">
+                <!-- dynamic -->
+                <div class="text-sm text-zinc-300" id="modal-description">
+                    Loading course description...
+                </div>
+                
+                <div class="mt-8">
+                    <div class="uppercase text-xs text-zinc-400 mb-4">What you'll learn</div>
+                    <div id="modal-lessons" class="space-y-px text-sm">
+                        <!-- JS injected -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="px-8 py-6 border-t border-zinc-700 flex items-center justify-between bg-zinc-950">
+                <div onclick="hideCourseModal()" 
+                     class="text-xs font-medium cursor-pointer">CLOSE</div>
+                <button onclick="enrollFromModal()" 
+                        class="bg-emerald-500 text-white px-10 text-sm h-12 rounded-3xl font-medium">ENROLL FREE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LEVEL ASSESSMENT MODAL -->
+    <div onclick="if(event.target.id === 'level-modal') hideLevelModal()" id="level-modal"
+         class="hidden fixed inset-0 bg-black/70 z-[9999] flex items-center justify-center">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="modal bg-zinc-900 w-full max-w-md mx-5 rounded-3xl">
+            <div class="px-8 py-8">
+                <div class="flex justify-between items-center">
+                    <div class="font-medium">Finance Knowledge Assessment</div>
+                    <div onclick="hideLevelModal()" class="cursor-pointer">✕</div>
+                </div>
+                
+                <div class="my-8 text-sm text-zinc-400" id="question-text">
+                    How familiar are you with the stock market?
+                </div>
+                
+                <div class="space-y-2" id="answer-options">
+                    <!-- populated by js -->
+                </div>
+                
+                <div class="flex justify-between items-center text-xs mt-16">
+                    <div onclick="prevQuestion()" class="flex items-center gap-x-2 cursor-pointer">
+                        <i class="fa-solid fa-chevron-left"></i>
+                        <span>BACK</span>
+                    </div>
+                    <div class="font-mono text-violet-400" id="question-counter">1 / 4</div>
+                    <div onclick="nextQuestion()" class="flex items-center gap-x-2 cursor-pointer">
+                        <span>NEXT</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-black h-2 rounded-b-3xl overflow-hidden">
+                <div id="assessment-progress" class="bg-gradient-to-r from-violet-400 to-fuchsia-400 h-2 w-1/4"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div onclick="if(event.target.id === 'login-modal') toggleLoginModal()" id="login-modal" 
+         class="hidden fixed inset-0 bg-black/60 z-[99999] flex items-center justify-center">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="modal bg-zinc-900 rounded-3xl max-w-xs w-full mx-4 p-8">
+            <div class="text-center">
+                <div class="mx-auto w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-3xl">ƒ</div>
+                <div class="mt-6 text-xl">Welcome back</div>
+            </div>
+            
+            <div class="mt-10">
+                <input type="text" placeholder="Email address" value="demo@finpath.dev"
+                       class="w-full bg-zinc-800 border border-transparent focus:border-violet-400 rounded-3xl px-6 py-6 text-sm outline-none">
+            </div>
+            <div class="mt-3">
+                <input type="password" placeholder="Password" value="demo123"
+                       class="w-full bg-zinc-800 border border-transparent focus:border-violet-400 rounded-3xl px-6 py-6 text-sm outline-none">
+            </div>
+            
+            <button onclick="fakeLogin()" 
+                    class="mt-8 w-full h-14 bg-white text-zinc-900 rounded-3xl text-sm font-semibold">LOG IN</button>
+            
+            <div class="text-center text-xs text-zinc-400 mt-6">Don't have an account? 
+                <span onclick="fakeLogin()" class="text-violet-300 cursor-pointer">Create free account</span>
+            </div>
+            
+            <div onclick="toggleLoginModal()" class="text-center text-xs mt-10 cursor-pointer">CLOSE</div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" onclick="this.classList.add('hidden')" 
+         class="hidden fixed bottom-6 right-6 bg-zinc-800 border border-emerald-300 text-emerald-200 rounded-3xl px-6 py-4 text-sm shadow-2xl flex items-center gap-x-3">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-text">Action completed</span>
+    </div>
+
+    <script>
+        // Tailwind script run
+        function initializeTailwind() {
+            tailwind.config = {
+                content: [],
+                theme: {
+                    extend: {}
+                }
+            }
+        }
+        
+        let currentLevel = 1
+        let currentModalCourse = null
+        
+        const courses = [
+            {
+                id: 1,
+                title: "Budgeting 101",
+                icon: "📒",
+                level: "Beginner",
+                duration: "2 hrs",
+                color: "emerald",
+                description: "Learn how to create a budget that actually works and stick to it.",
+                lessons: [
+                    "Why most budgets fail",
+                    "The 50/30/20 rule",
+                    "Tracking every dollar",
+                    "Automating your finances"
+                ]
+            },
+            {
+                id: 2,
+                title: "Stock Market Basics",
+                icon: "📉",
+                level: "Beginner",
+                duration: "4 hrs",
+                color: "amber",
+                description: "Everything you need to know before buying your first stock.",
+                lessons: [
+                    "What are stocks really?",
+                    "Reading a stock chart",
+                    "Index funds explained",
+                    "Risk vs reward"
+                ]
+            },
+            {
+                id: 3,
+                title: "Inflation & You",
+                icon: "🌡️",
+                level: "Intermediate",
+                duration: "3 hrs",
+                color: "sky",
+                description: "How inflation affects your money and what you can do about it.",
+                lessons: [
+                    "What causes inflation?",
+                    "Real return calculation",
+                    "Protecting your purchasing power",
+                    "Historical inflation trends"
+                ]
+            }
+        ]
+        
+        let assessmentStep = 0
+        const assessmentQuestions = [
+            {
+                q: "How familiar are you with the stock market?",
+                a: [
+                    "Never invested before",
+                    "I have a 401k",
+                    "I actively trade stocks",
+                    "I understand derivatives"
+                ]
+            },
+            {
+                q: "What does GDP stand for?",
+                a: [
+                    "Gross Domestic Product",
+                    "General Dollar Pricing",
+                    "Global Development Program",
+                    "I have no idea"
+                ]
+            },
+            {
+                q: "Which is the best way to pay off debt?",
+                a: [
+                    "Pay minimums on everything",
+                    "Debt snowball method",
+                    "Highest interest first",
+                    "Ignore it and hope"
+                ]
+            }
+        ]
+        
+        let selectedAnswers = []
+        
+        function populateFeaturedCourses() {
+            const container = document.getElementById("featured-courses")
+            container.innerHTML = ""
+            
+            courses.forEach(course => {
+                const div = document.createElement("div")
+                div.className = `bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden course-card cursor-pointer`
+                div.innerHTML = `
+                    <div class="h-2 bg-${course.color}-400"></div>
+                    <div class="p-6">
+                        <div class="text-5xl mb-6">${course.icon}</div>
+                        <div class="font-semibold text-xl">${course.title}</div>
+                        <div class="text-xs text-zinc-400 mt-1">${course.duration} • ${course.level}</div>
+                        <div class="line-clamp-2 text-sm text-zinc-400 mt-5">${course.description}</div>
+                        
+                        <div class="flex justify-between items-center mt-8">
+                            <div onclick="event.stopImmediatePropagation(); viewCourse(${course.id});" 
+                                 class="text-xs px-6 py-3 bg-zinc-800 hover:bg-zinc-700 rounded-3xl transition-colors">
+                                VIEW
+                            </div>
+                            <div class="text-xs font-medium text-${course.color}-400">${course.level}</div>
+                        </div>
+                    </div>
+                `
+                container.append(div)
+            })
+        }
+        
+        function viewCourse(id) {
+            currentModalCourse = courses.find(c => c.id === id)
+            if (!currentModalCourse) return
+            
+            document.getElementById("modal-icon").innerHTML = currentModalCourse.icon
+            document.getElementById("modal-title").innerText = currentModalCourse.title
+            document.getElementById("modal-subtitle").innerHTML = `${currentModalCourse.duration} <span class="mx-3 text-zinc-600">•</span> ${currentModalCourse.level}`
+            document.getElementById("modal-description").innerText = currentModalCourse.description
+            
+            const lessonContainer = document.getElementById("modal-lessons")
+            lessonContainer.innerHTML = ""
+            
+            currentModalCourse.lessons.forEach((lesson, i) => {
+                const lessonHTML = `
+                <div onclick="this.classList.toggle('line-through'); this.classList.toggle('text-zinc-500')" 
+                     class="lesson-item flex items-center gap-x-4 bg-zinc-800 hover:bg-zinc-700 px-5 py-4 rounded-2xl cursor-pointer">
+                    <div class="font-mono text-xs bg-black w-6 h-6 rounded-2xl flex items-center justify-center">${i + 1}</div>
+                    <div class="flex-1">${lesson}</div>
+                </div>`
+                lessonContainer.innerHTML += lessonHTML
+            })
+            
+            const modal = document.getElementById("course-modal")
+            modal.classList.remove("hidden")
+            modal.classList.add("flex")
+        }
+        
+        function hideCourseModal() {
+            const modal = document.getElementById("course-modal")
+            modal.classList.add("hidden")
+            modal.classList.remove("flex")
+        }
+        
+        function enrollFromModal() {
+            hideCourseModal()
+            showToast("Course enrolled! Check your dashboard.", 2800)
+            setTimeout(() => {
+                currentLevel = Math.min(currentLevel + 1, 5)
+                document.getElementById("user-level").innerHTML = `Level ${currentLevel} • Learner`
+            }, 1200)
+        }
+        
+        function showLevelModal() {
+            assessmentStep = 0
+            selectedAnswers = []
+            renderAssessmentQuestion()
+            const modal = document.getElementById("level-modal")
+            modal.classList.remove("hidden")
+            modal.classList.add("flex")
+        }
+        
+        function hideLevelModal() {
+            const modal = document.getElementById("level-modal")
+            modal.classList.add("hidden")
+            modal.classList.remove("flex")
+        }
+        
+        function renderAssessmentQuestion() {
+            const q = assessmentQuestions[assessmentStep]
+            document.getElementById("question-text").innerText = q.q
+            document.getElementById("question-counter").innerText = `${assessmentStep + 1} / ${assessmentQuestions.length}`
+            
+            const progress = Math.round(((assessmentStep) / assessmentQuestions.length) * 100)
+            document.getElementById("assessment-progress").style.width = `${progress}%`
+            
+            const container = document.getElementById("answer-options")
+            container.innerHTML = ""
+            
+            q.a.forEach((answer, index) => {
+                const answerDiv = document.createElement("div")
+                answerDiv.className = `px-6 py-5 text-sm border border-zinc-700 hover:border-violet-300 rounded-3xl cursor-pointer transition-colors`
+                answerDiv.innerText = answer
+                answerDiv.onclick = () => {
+                    selectedAnswers[assessmentStep] = index
+                    document.querySelectorAll("#answer-options > div").forEach(el => {
+                        el.classList.remove("!border-violet-400", "bg-violet-900/30")
+                    })
+                    answerDiv.classList.add("!border-violet-400", "bg-violet-900/30")
+                }
+                container.append(answerDiv)
+            })
+        }
+        
+        function nextQuestion() {
+            if (assessmentStep < assessmentQuestions.length - 1) {
+                assessmentStep++
+                renderAssessmentQuestion()
+            } else {
+                // finish assessment
+                hideLevelModal()
+                setTimeout(() => {
+                    showToast("Assessment complete! You are at Level 3", 2200)
+                    currentLevel = 3
+                    document.getElementById("user-level").innerHTML = `Level ${currentLevel} • Intermediate`
+                }, 400)
+            }
+        }
+        
+        function prevQuestion() {
+            if (assessmentStep > 0) {
+                assessmentStep--
+                renderAssessmentQuestion()
+            }
+        }
+        
+        function calculateCompound() {
+            const monthly = parseFloat(document.getElementById("monthly-contrib").value) || 250
+            let years = parseFloat(document.getElementById("years").value)
+            
+            if (!years) years = 25
+            document.getElementById("years-val").innerText = years
+            
+            // very rough compound interest formula
+            const rate = 0.07 / 12
+            const months = years * 12
+            let total = 0
+            
+            for (let i = 1; i <= months; i++) {
+                total = (total + monthly) * (1 + rate)
+            }
+            
+            const formatted = Math.round(total).toLocaleString('en-US')
+            document.getElementById("projected-value").innerText = "$" + formatted
+            
+            // progress bar
+            const perc = Math.min(100, Math.round(years / 40 * 100) + 25)
+            document.getElementById("value-bar").style.width = perc + "%"
+        }
+        
+        function resetCalculator() {
+            document.getElementById("monthly-contrib").value = "250"
+            document.getElementById("years").value = "25"
+            calculateCompound()
+        }
+        
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu")
+            menu.classList.toggle("hidden")
+        }
+        
+        function toggleLoginModal() {
+            const modal = document.getElementById("login-modal")
+            modal.classList.toggle("hidden")
+            modal.classList.toggle("flex")
+        }
+        
+        function fakeLogin() {
+            toggleLoginModal()
+            showToast("Welcome back, Alex! 👋", 1800)
+        }
+        
+        function showToast(message, timeout = 2500) {
+            const toast = document.getElementById("toast")
+            document.getElementById("toast-text").innerText = message
+            toast.classList.remove("hidden")
+            toast.style.transform = 'translateY(0)'
+            
+            setTimeout(() => {
+                toast.style.transform = 'translateY(80px)'
+                setTimeout(() => {
+                    toast.classList.add("hidden")
+                    toast.style.transform = 'translateY(0)'
+                }, 600)
+            }, timeout)
+        }
+        
+        function completeMilestone(el) {
+            if (el.classList.contains("bg-emerald-900")) {
+                showToast("Already completed this milestone!", 1100)
+                return
+            }
+            
+            el.style.transitionDuration = "400ms"
+            el.classList.add("!bg-emerald-900", "!border-emerald-400")
+            
+            const num = el.querySelector(".text-xl")
+            if (num) num.innerHTML = `<i class="fa-solid fa-check text-emerald-300"></i>`
+            
+            showToast("Milestone completed 🎉", 1400)
+        }
+        
+        function scrollToSection(section) {
+            if (section === 'paths-section') {
+                document.getElementById('paths-section').scrollIntoView({ behavior: "smooth" })
+            }
+        }
+        
+        function watchIntroVideo() {
+            showToast("🎬 Playing 2 minute intro video...", 2100)
+            // could embed a fake video but keeping simple
+        }
+        
+        function navigateTo(section) {
+            if (section === 'courses') {
+                document.getElementById("courses").scrollIntoView({ behavior: "smooth" })
+            } else if (section === 'tools') {
+                document.getElementById("tools").scrollIntoView({ behavior: "smooth" })
+            } else if (section === 'economy') {
+                document.getElementById("economy").scrollIntoView({ behavior: "smooth" })
+            } else if (section === 'community') {
+                document.getElementById("community").scrollIntoView({ behavior: "smooth" })
+            } else if (section === 'paths') {
+                document.getElementById("paths-section").scrollIntoView({ behavior: "smooth" })
+            }
+        }
+        
+        function selectPath(n) {
+            showToast(`Path #${n + 1} selected. Opening curriculum...`, 1400)
+            setTimeout(() => {
+                document.getElementById("courses").scrollIntoView({ behavior: "smooth" })
+            }, 900)
+        }
+        
+        function viewAllCourses() {
+            showToast("Showing all 42 available modules", 1200)
+        }
+        
+        function joinCommunity() {
+            showToast("Redirecting to community hub...", 900)
+        }
+        
+        function fakePostClick() {
+            showToast("Post liked 👍", 1100)
+        }
+        
+        function enrollInEconomyCourse() {
+            showToast("Enrolled in Macroeconomics track!", 2000)
+        }
+        
+        function subscribeNewsletter() {
+            const input = document.getElementById("email-input")
+            if (input.value.trim() !== "") {
+                showToast("Thank you! Weekly brief on the way 📬", 2500)
+                input.value = ""
+            }
+        }
+        
+        function startFreeTrial() {
+            showToast("Free trial started. Welcome to FinPath!", 1700)
+            setTimeout(() => {
+                document.getElementById("user-level").innerHTML = `Level 2 • Builder`
+            }, 1200)
+        }
+        
+        function makeHeroProgressPulse() {
+            let pct = 42
+            const el = document.getElementById("hero-progress")
+            
+            setInterval(() => {
+                pct = pct + Math.random() * 4
+                if (pct > 88) pct = 42
+                el.innerText = Math.floor(pct) + "%"
+            }, 1800)
+        }
+        
+        // keyboard shortcuts
+        function handleKeys(e) {
+            if (e.metaKey && e.key === "k") {
+                e.preventDefault()
+                showToast("Command palette opened (demo)", 800)
+            }
+        }
+        
+        // Main initialization
+        function initialize() {
+            initializeTailwind()
+            populateFeaturedCourses()
+            calculateCompound()
+            makeHeroProgressPulse()
+            
+            // set initial level
+            document.getElementById("user-level").innerHTML = `Level ${currentLevel} • Noob`
+            
+            // keyboard listener
+            document.addEventListener("keydown", handleKeys)
+            
+            // demo progress on load
+            setTimeout(() => {
+                showToast("Welcome! Your first lesson is ready", 2200)
+            }, 2100)
+            
+            // make range update live
+            const range = document.getElementById("years")
+            range.addEventListener("input", function() {
+                document.getElementById("years-val").innerText = this.value
+            })
+            
+            // demo complete one milestone automatically
+            setTimeout(() => {
+                const milestones = document.querySelectorAll('.milestone')
+                if (milestones && milestones.length > 0) {
+                    milestones[0].classList.add("!bg-emerald-900", "!border-emerald-300")
+                }
+            }, 3400)
+            
+            // ensure mobile menu closes on outside click
+            document.getElementById("mobile-menu").addEventListener("click", function(e) {
+                e.stopImmediatePropagation()
+            })
+            
+            console.log('%cFinPath demo ready 🚀', 'font-family:monospace;color:#a5b4fc;font-size:10px')
+        }
+        
+        window.onload = initialize
+    </script>
+</body>
+</html>
